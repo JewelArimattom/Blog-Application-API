@@ -44,6 +44,3 @@ Contributing
 - Make changes on a feature branch and open a PR against `main`.
 - Keep commits focused and use descriptive messages.
 
-License
-
-MIT
