@@ -1,0 +1,69 @@
+Blog Application API - Database Schema Design
+=============================================
+
+Database: MongoDB (Cloud - MongoDB Atlas)
+
+Collections Overview
+--------------------
+1. users
+2. posts
+3. comments
+
+------------------------------------
+Collection: users
+------------------------------------
+Fields:
+- _id (ObjectId) : Unique identifier for each user
+- username (String, required, unique) : Username of the user
+- password (String, required) : Hashed password for authentication
+- email (String, required, unique) : Email address of the user
+
+------------------------------------
+Collection: posts
+------------------------------------
+Fields:
+- _id (ObjectId) : Unique identifier for each post
+- title (String, required) : Title of the blog post
+- content (String, required) : Main content/body of the blog post
+- author (ObjectId, ref: users) : Reference to the user who created the post
+- createdAt (Date, default: now) : Timestamp when the post was created
+- updatedAt (Date, default: now) : Timestamp when the post was last updated
+
+Endpoints (Posts)
+-----------------
+- Create Post: POST /posts
+- Read All Posts: GET /posts
+- Read Single Post: GET /posts/{id}
+- Update Post: PUT /posts/{id}
+- Delete Post: DELETE /posts/{id}
+
+------------------------------------
+Collection: comments
+------------------------------------
+Fields:
+- _id (ObjectId) : Unique identifier for each comment
+- post (ObjectId, ref: posts) : Reference to the related post
+- content (String, required) : Comment text
+- author (ObjectId, ref: users) : Reference to the user who wrote the comment
+- createdAt (Date, default: now) : Timestamp when the comment was created
+
+Endpoints (Comments)
+--------------------
+- Create Comment: POST /comments
+- Read Comments by Post: GET /comments?post_id={post_id}
+- Read Single Comment: GET /comments/{id}
+- Update Comment: PUT /comments/{id}
+- Delete Comment: DELETE /comments/{id}
+
+------------------------------------
+Authentication
+------------------------------------
+- JWT (JSON Web Token) authentication for secure access
+- Users must login to get a token for creating, updating, or deleting posts/comments
+
+------------------------------------
+Relationships
+------------------------------------
+- One User → Many Posts
+- One User → Many Comments
+- One Post → Many Comments
